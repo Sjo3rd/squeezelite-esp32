@@ -821,3 +821,19 @@ static uint32_t spi_read(spi_device_handle_t handle, uint8_t addr, uint8_t reg, 
 
 	return data;
 }
+
+esp_err_t gpio_exp_atomic_audio_amp_enable(void) {
+    esp_err_t ret;
+
+    ret = i2c_write(0, 0x43, 0x07, 0x00, 1);
+    if (ret != ESP_OK) return ret;
+
+    ret = i2c_write(0, 0x43, 0x0D, 0xFF, 1);
+    if (ret != ESP_OK) return ret;
+
+    ret = i2c_write(0, 0x43, 0x03, 0x6F, 1);
+    if (ret != ESP_OK) return ret;
+
+    return i2c_write(0, 0x43, 0x05, 0xFF, 1);
+}
+

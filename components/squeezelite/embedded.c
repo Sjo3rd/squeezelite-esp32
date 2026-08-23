@@ -35,7 +35,7 @@ static struct {
 extern void sb_controls_init(void);
 extern bool sb_displayer_init(void);
 
-u8_t custom_player_id = 12;
+u8_t custom_player_id = 4;
 
 mutex_type slimp_mutex;
 static jmp_buf jumpbuf;
@@ -87,7 +87,7 @@ uint32_t _gettime_ms_(void) {
 int embedded_init(void) {
 	mutex_create(slimp_mutex);
 	sb_controls_init();
-	custom_player_id = sb_displayer_init() ? 100 : 101;
+	custom_player_id = 4;
     
 #ifndef POWER_LOCKED
 	parse_set_GPIO(set_power_gpio);

@@ -645,6 +645,23 @@ static void output_thread_i2s(void *arg) {
 			i2s_write_expand(CONFIG_I2S_NUM, obuf, oframes * BYTES_PER_FRAME, 16, 32, &bytes, portMAX_DELAY);
 #endif			
 		} else {
+                 static bool pcm_debug_done = false;
+                 if (!pcm_debug_done) {
+                         uint8_t *pcm = (uint8_t *) obuf;
+                         size_t len = oframes * BYTES_PER_FRAME;
+                         bool nonzero = false;
+                         for (size_t i = 0; i < len; i++) {
+                                 if (pcm[i] != 0) {
+                                         nonzero = true;
+                                         break;
+                                 }
+                         }
+                         LOG_INFO("PCM nonzero: %s, bytes=%u, frames=%u",
+                                  nonzero ? "YES" : "NO",
+                                  (unsigned) len,
+                                  (unsigned) oframes);
+                         pcm_debug_done = true;
+                 }
 			i2s_write(CONFIG_I2S_NUM, obuf, oframes * BYTES_PER_FRAME, &bytes, portMAX_DELAY);
 		}
 
@@ -820,3 +837,5 @@ static void IRAM_ATTR spdif_convert(ISAMPLE_T *src, size_t frames, u32_t *dst) {
 		*dst++ = ((u32_t)lo << 16) | hi;
 	}
 }
+
+

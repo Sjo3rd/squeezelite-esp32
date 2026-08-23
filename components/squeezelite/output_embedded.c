@@ -10,6 +10,7 @@
  */
 #include "squeezelite.h"
 #include "equalizer.h"
+#include "gpio_exp.h"
 
 extern struct outputstate output;
 extern struct buffer *outputbuf;
@@ -101,6 +102,13 @@ void output_init_embedded(log_level level, char *device, unsigned output_buf_siz
 		close_cb = &output_close_i2s;
 		volume_cb = &output_volume_i2s;
 		output_init_i2s(level, device, output_buf_size, params, rates, rate_delay, idle);
+                if (!strcasecmp(device, "I2S")) {
+                        if (gpio_exp_atomic_audio_amp_enable() == ESP_OK) {
+                                LOG_INFO("Atomic Audio amplifier enabled");
+                        } else {
+                                LOG_WARN("Atomic Audio amplifier enable failed");
+                        }
+                }
 	}	
 	
 	output_visu_init(level);
@@ -173,6 +181,8 @@ bool output_stopped(void) {
 	return state <= OUTPUT_STOPPED;
 }	
 	
+
+
 
 
 
